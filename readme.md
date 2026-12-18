@@ -46,7 +46,7 @@ No built-in transformer modules are used (`nn.MultiheadAttention`, `nn.Transform
 
 The notebook runs top to bottom with "Run All".
 
-- **Colab:** [link to Colab notebook]
+- **Colab:** [link to Colab notebook](https://colab.research.google.com/drive/1eYZfACOdtq4o6P1IRmS9Uvh5xGrGNEDa?usp=sharing)
 - **Kaggle:** set Accelerator to GPU and turn Internet on (CIFAR-10 is downloaded by torchvision).
 
 The final run was done on Kaggle (2x Tesla T4) because Colab's free GPU limits made the full set of experiments impractical there. The code is the same; with one GPU it simply runs without `DataParallel`. Paths are set in the data cell (`data_dir`, `checkpoint_dir`) and need to be changed when running outside Kaggle.
