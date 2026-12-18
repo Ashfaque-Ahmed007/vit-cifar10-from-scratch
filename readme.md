@@ -27,7 +27,6 @@ No built-in transformer modules are used (`nn.MultiheadAttention`, `nn.Transform
 
 ```
 .
-├── vit-from-scratch-kaggle.ipynb   # full notebook with all outputs (final run)
 ├── checkpoints/
 │   ├── exp1_baseline/best.pth
 │   ├── ...
@@ -36,7 +35,9 @@ No built-in transformer modules are used (`nn.MultiheadAttention`, `nn.Transform
 │   ├── overfit_test.png
 │   ├── comparison.png
 │   └── test_accuracy.png
-└── README.md
+├── README.md
+│
+└── vit-from-scratch-kaggle.ipynb   # full notebook with all outputs (final run)
 ```
 
 `best.pth` is the checkpoint with the highest validation accuracy for each experiment. The `last.pth` files (full training state including optimizer, used for resuming) are not included because of their size.
