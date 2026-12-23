@@ -46,7 +46,7 @@ No built-in transformer modules are used (`nn.MultiheadAttention`, `nn.Transform
 
 The notebook runs top to bottom with "Run All".
 
-- **Colab:** [link to Colab notebook](https://colab.research.google.com/drive/1eYZfACOdtq4o6P1IRmS9Uvh5xGrGNEDa?usp=sharing)
+- **Colab:** [Open in Colab](https://colab.research.google.com/drive/1eYZfACOdtq4o6P1IRmS9Uvh5xGrGNEDa?usp=sharing)
 - **Kaggle:** set Accelerator to GPU and turn Internet on (CIFAR-10 is downloaded by torchvision).
 
 The final run was done on Kaggle (2x Tesla T4) because Colab's free GPU limits made the full set of experiments impractical there. The code is the same; with one GPU it simply runs without `DataParallel`. Paths are set in the data cell (`data_dir`, `checkpoint_dir`) and need to be changed when running outside Kaggle.
@@ -132,7 +132,7 @@ Label smoothing (when used) is applied to the training loss only. The validation
 
 ## Experiments
 
-Every experiment adds **one** change on top of the previous one, so the effect of each change can be seen on its own. Exp 7 and 8 are separate architecture checks built on Exp 6.
+Each experiment adds one change, or one group of related changes, on top of the previous one, so the effect of each step can be seen. Exp 7 and 8 are separate architecture checks built on Exp 6.
 
 | Exp | Change | Group |
 |---|---|---|
@@ -178,7 +178,7 @@ Total time for all experiments: about 6.6 hours.
 
 **Dropout, stochastic depth and label smoothing (+1.7)** narrow the gap between train and validation further. Train accuracy drops from 99.9% to about 94%.
 
-**Strong augmentation (+3.1)** helps the most among the regularizers. With RandAugment and RandomErasing the model can no longer memorize the training images, and validation accuracy becomes higher than accuracy on the augmented training images.
+**Strong augmentation (+3.1)** is one of the two most helpful regularizers, together with weight decay (+3.3).
 
 **MixUp / CutMix hurt at 100 epochs (−3.5) but win at 200 epochs.** At 100 epochs the validation accuracy of Exp 6 was still rising when the learning rate reached its minimum, so the model was undertrained rather than worse. With 200 epochs the same setup reaches 87.92%, 2.6 points above Exp 5. The comparison is not perfectly fair since Exp 5 was not re-run for 200 epochs (see limitations).
 
@@ -190,12 +190,12 @@ Total time for all experiments: about 6.6 hours.
 
 ## Why train accuracy is lower than validation accuracy
 
-From Exp 4 onwards the training metrics are lower than the validation metrics. This is expected and is caused by how they are measured:
+From Exp 5 onwards the training accuracy is lower than the validation accuracy.
 
 - **Label smoothing** means the training loss can never reach 0. With 10 classes and smoothing 0.1 the lowest possible loss is about 0.50.
 - **Dropout and stochastic depth** are only active in training mode.
 - **Strong augmentation** makes the training images harder than the clean validation images.
-- **MixUp / CutMix** (Exp 6–8, 6b) mixes two images in every batch, but accuracy is measured against the original label of the first image. A perfect model would predict whichever image covers more of the mix, which matches the original label only about half the time. The highest reachable train accuracy is therefore around 55%, and the lowest reachable train loss around 0.91. The measured ~50% train accuracy is close to that limit.
+- **MixUp / CutMix** (Exp 6–8, 6b) mixes two images in every batch, but accuracy is measured against the original label of the first image. When the second image covers more of the mix, even a perfect model is counted as wrong, so train accuracy cannot reach 100%. The mixed labels also keep the train loss above 0.
 
 For the same reason the "Overfitting Gap" plot (train acc − val acc) is only meaningful for Exp 1–4.
 
